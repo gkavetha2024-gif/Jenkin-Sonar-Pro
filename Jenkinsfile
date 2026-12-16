@@ -42,10 +42,7 @@ pipeline {
 
                     sh '''
                         mvn sonar:sonar \
-                          -Dsonar.organization=kavita \
-                          -Dsonar.projectKey=kavita-organization16_kav-jen-sonar\
-                          -Dsonar.host.url=https://sonarcloud.io \
-                          -Dsonar.token=9b737fbcce02c4fe1f4ac180c9368b69c7edea51
+                          mvn verify org.sonarsource.scanner.maven:sonar-maven-plugin:sonar -Dsonar.projectKey=kavita-organization16_kav-jen-sonar
                     '''
                 }
 
