@@ -36,7 +36,7 @@ pipeline {
                 withCredentials([
                     string(
                         credentialsId: 'sonar-token',
-                        variable: 'SONAR_TOKEN'
+                        variable: '40d9f9591c061b3fb9da1459aae37315f1e44253'
                     )
                 ]) {
 
