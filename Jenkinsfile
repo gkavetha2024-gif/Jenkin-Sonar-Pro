@@ -1,4 +1,4 @@
-```groovy
+
 pipeline {
 
     agent any
@@ -54,7 +54,7 @@ pipeline {
         }
     }
 }
-```
+
 
 // // Define the URL of the Artifactory registry
 // //def registry = 'https://saidemy5555.jfrog.io'
