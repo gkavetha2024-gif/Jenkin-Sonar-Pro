@@ -37,12 +37,12 @@ pipeline {                                    // 1  // Defines the start of the 
 // Changes in tool (Name from Jenkins tools from SonarQube Scanner ) & SonarQubeEnv (Jenkin ==> Manage Jenkins ==> System SonarQube Name)
         stage('SonarQube analysis') {         // 8  // Creates a stage named 'SonarQube analysis'
             environment {                     // 9  // Defines environment variables specific to this stage
-                scannerHome = tool 'saidemy-sonar-scanner'  
+                scannerHome = tool 'kav-sonar-scanner'  
                                               // Sets the SonarQube scanner tool
             }                                 // 9  // Ends the environment block for this stage
 
             steps {                           // 10  // Defines the steps that will be executed in this stage
-                withSonarQubeEnv('saidemy-sonarqube-server') {  
+                withSonarQubeEnv('kavita-sonarqube') {  
                                               // Executes the SonarQube analysis within the SonarQube environment
                     sh "${scannerHome}/bin/sonar-scanner"  
                                               // Runs the SonarQube scanner tool
