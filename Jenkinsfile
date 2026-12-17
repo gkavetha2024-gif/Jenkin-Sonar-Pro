@@ -60,49 +60,59 @@
 // // Define the URL of the Artifactory registry
 // //def registry = 'https://saidemy5555.jfrog.io'
 
-pipeline {
-    agent any
 
-    environment {
-        PATH = "/opt/maven/bin:$PATH"
-        // Ensure Jenkins uses Java 25 (adjust path if your JDK 25 is installed elsewhere)
+pipeline {                                    // 1  // Defines the start of the Jenkins pipeline block
+
+    agent any                                 // Specifies the pipeline can run on any available agent
+
+    environment {                             // 2  // Defines environment variables for the pipeline
+        PATH = "/opt/maven/bin:$PATH"         // Adds Maven's path to the system's PATH variable
         JAVA_HOME = "/usr/lib/jvm/java-25-openjdk-amd64"
-    }
+    }                                         // 2  // Ends the environment block
 
-    stages {
-        stage('Build') {
-            steps {
-                echo "----------- Build started ----------"
-                // Compiles Java 25 code and packages the JAR without skipping test compilation
-                sh 'mvn clean package -DskipTests'
-                echo "----------- Build completed ----------"
-            }
-        }
+    stages {                                  // 3  // Defines the stages block where multiple stages are declared
 
-        stage('Test & Coverage') {
-            steps {
-                echo "----------- Unit test & JaCoCo started ----------"
-                // Runs JUnit 5 tests and triggers JaCoCo to generate target/site/jacoco/jacoco.xml
-                sh 'mvn test'
-                echo "----------- Unit test & JaCoCo completed ----------"
-            }
-        }
+        stage("build") {                      // 4  // Creates a stage named 'build'
+            steps {                           // 5  // Defines the steps that will be executed in this stage
+                echo "----------- build started ----------"  
+                                              // Logs a message indicating the start of the build
+                sh 'mvn clean deploy -Dmaven.test.skip=true'  
+                                              // Runs Maven clean and deploy commands, skipping tests
+                echo "----------- build completed ----------"  
+                                              // Logs a message indicating the build completion
+            }                                 // 5  // Ends the steps block for 'build' stage
+        }                                     // 4  // Ends the 'build' stage
 
-        stage('SonarQube Cloud Analysis') {
-            environment {
-                scannerHome = tool 'kav-sonar-scanner'
-            }
-            steps {
-                echo "----------- SonarQube Cloud analysis started ----------"
-                withSonarQubeEnv('kav-sonarqube-server') {
-                    // Reads sonar-project.properties and uploads Java 25 code + JaCoCo XML report
-                    sh "${scannerHome}/bin/sonar-scanner"
-                }
-                echo "----------- SonarQube Cloud analysis completed ----------"
-            }
-        }
-    }
-}
+        stage("test") {                       // 6  // Creates a stage named 'test'
+            steps {                           // 7  // Defines the steps that will be executed in this stage
+                echo "----------- unit test started ----------"  
+                                              // Logs a message indicating the start of unit tests
+                sh 'mvn test'  
+                                              // Runs the Maven Surefire report to execute unit tests
+                echo "----------- unit test completed ----------"  
+                                              // Logs a message indicating unit test completion
+            }                                 // 7  // Ends the steps block for 'test' stage
+        }                                     // 6  // Ends the 'test' stage
+
+
+// Changes in tool (Name from Jenkins tools from SonarQube Scanner ) & SonarQubeEnv (Jenkin ==> Manage Jenkins ==> System SonarQube Name)
+        stage('SonarQube Cloud analysis') {         // 8  // Creates a stage named 'SonarQube analysis'
+            environment {                     // 9  // Defines environment variables specific to this stage
+                scannerHome = tool 'kav-sonar-scanner'  
+                                              // Sets the SonarQube scanner tool
+            }                                 // 9  // Ends the environment block for this stage
+
+            steps {                           // 10  // Defines the steps that will be executed in this stage
+                withSonarQubeEnv('kav-sonarqube-server') {  
+                                              // Executes the SonarQube analysis within the SonarQube environment
+                    sh "${scannerHome}/bin/sonar-scanner"  
+                                              // Runs the SonarQube scanner tool
+                }                             // Ends the withSonarQubeEnv block
+            }                                 // 10  // Ends the steps block for 'SonarQube analysis' stage
+        }                                     // 8  // Ends the 'SonarQube analysis' stage
+     }
+  }
+
 
 // // #       stage("Quality Gate") {               // 11  // Creates a stage named 'Quality Gate'
 // // #             steps {                           // 12  // Defines the steps that will be executed in this stage
