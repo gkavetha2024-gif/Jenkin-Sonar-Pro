@@ -1,7 +1,7 @@
-<<<<<<< HEAD
+
 // Define the URL of the Artifactory registry
 //def registry = 'https://saidemy5555.jfrog.io'
-=======
+
 
 // pipeline {
 
@@ -59,7 +59,6 @@
 
 // // Define the URL of the Artifactory registry
 // //def registry = 'https://saidemy5555.jfrog.io'
->>>>>>> 7bbb15c9598a628fd0ae0ebd1aa83e341a0defc3
 
 pipeline {                                    // 1  // Defines the start of the Jenkins pipeline block
 
