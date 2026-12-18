@@ -1,8 +1,3 @@
-
-// Define the URL of the Artifactory registry
-//def registry = 'https://saidemy5555.jfrog.io'
-
-
 // pipeline {
 
 //     agent any
